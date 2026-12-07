@@ -37,19 +37,19 @@ Rather than focusing solely on visualising data, I approached the project as an 
 
 Hospital management wanted a clearer understanding of patient flow and operational performance.
 
-Different stakeholders had different information needs:
+*Different stakeholders had different information needs:*
 
-Stakeholder| Information Required
-Operations Manager| Overview of patient activity, waiting times, and operational trends
-Patient Experience Manager| Comparison of departmental waiting times against approved targets
-Clinical Services Manager| Inpatient length of stay and departmental patterns requiring clinical review
-Head of Business Intelligence| A validated dashboard and management presentation
+- Stakeholder| Information Required
+- Operations Manager| Overview of patient activity, waiting times, and operational trends
+- Patient Experience Manager| Comparison of departmental waiting times against approved targets
+- Clinical Services Manager| Inpatient length of stay and departmental patterns requiring clinical review
+- Head of Business Intelligence| A validated dashboard and management presentation
 
 The analysis was designed to translate these requirements into measurable performance indicators and actionable findings.
 
-3. Key Findings
+## 3. Key Findings
 
-A. Patient Volume and Activity
+### A. Patient Volume and Activity
 
 - Outpatient Clinic recorded the highest number of encounters, with 1,334 visits.
 - Emergency recorded 1,056 encounters.
@@ -57,18 +57,19 @@ A. Patient Volume and Activity
 - Of the 2,600 registered patients, 2,355 had at least one recorded encounter.
 - The average was approximately 2.6 encounters per patient with at least one encounter.
 
-B. Waiting Time Performance
+### B. Waiting Time Performance
 
 The analysis identified two departments with particularly large differences between their average waiting times and approved targets.
 
-Department| Approved Target| Actual Average Waiting Time
+|Department| Approved Target| Actual Average Waiting Time|
+|:---|---:|---:|
 Emergency| 5 minutes| 52.65 minutes
 Outpatient Clinic| 15 minutes| 51.69 minutes
 Other six departments| 25 minutes*| 28.36–30.25 minutes
 
 The 25-minute target is a provisional Specialist Clinic target applied to the other six departments pending confirmation.
 
-Target achievement ratio:
+**Target achievement ratio:**
 
 - Emergency: 9.50%
 - Outpatient Clinic: 29.02%
@@ -76,11 +77,11 @@ Target achievement ratio:
 
 The ratio represents the approved target divided by the actual average waiting time. It is not the percentage of individual patients attended to within the target.
 
-Management implication:
+**Management implication:**
 
 Emergency and Outpatient Clinic require closer investigation of their patient journeys, waiting-time processes, and operational capacity.
 
-C. Inpatient Length of Stay
+### C. Inpatient Length of Stay
 
 The analysis also examined completed inpatient stays to understand differences in departmental length of stay.
 
@@ -91,27 +92,26 @@ Average completed inpatient length of stay: 3.19 days.
 
 Longer hospital stays do not automatically indicate inefficiency, as patient conditions, treatment requirements, and recovery periods may influence admission duration.
 
-4. Data Cleaning and Preparation
+## 4. Data Cleaning and Preparation
 
 Before developing the dashboard, I examined the underlying data to identify quality issues that could affect the reliability of the analysis.
 
-Data Sources
-
 The project used the following tables:
 
-Table| Records / Description
+|Table| Records / Description|
+|:---|---:|
 Encounters| 6,140 records after duplicate removal
 Patients| 2,600 registered patients
 Departments| 8 departments
 Date| Calendar table
 
-Data Quality Issues Identified
+**Data Quality Issues Identified**
 
-1. Duplicate encounters
+### 1. Duplicate encounters
 
 The original dataset contained 6,154 encounter records. Fourteen duplicate rows were identified and removed using Power Query, leaving 6,140 records.
 
-2. Suspected date inconsistencies
+### 2. Suspected date inconsistencies
 
 Three records produced unusually high waiting times ranging from 41,874 to 85,012 minutes.
 
@@ -121,17 +121,17 @@ However, the suspected date reversal could not be confirmed from the available s
 
 These records were retained in the encounter dataset but excluded from the reviewed waiting-time calculations.
 
-3. Negative and missing waiting times
+### 3. Negative and missing waiting times
 
 Negative and missing waiting-time values were not manually corrected or replaced with estimated values. They were excluded from the relevant average calculations.
 
-4. Unmatched department records
+### 4. Unmatched department records
 
 Fourteen encounters contained the department identifier D99, which had no matching record in the department table.
 
 These encounters remained part of the hospital-wide encounter count but were excluded from comparisons involving named departments.
 
-5. Missing admission and discharge dates
+### 5. Missing admission and discharge dates
 
 Admission and discharge dates were missing for patients who were not admitted.
 
@@ -141,14 +141,15 @@ Impact of Data Cleaning on Waiting-Time Analysis
 
 The three suspected date inconsistencies significantly affected the original waiting-time averages.
 
-Measure| Original Average| Reviewed Average
-Hospital Average Waiting Time| 73.14 minutes| Approximately 38 minutes
+|Measure| Original Average| Reviewed Average|
+|:---|---:|:---|
+Hospital Average Waiting Time| 73.14 minutes |38.30 minutes
 Paediatrics| 184.04 minutes| 29.81 minutes
 Orthopaedics| 173.55 minutes| 30.25 minutes
 Outpatient Clinic| 83.37 minutes| 51.69 minutes
 Emergency| 52.65 minutes| 52.65 minutes
 
-The review reduced the hospital-wide average waiting time from 73.14 minutes to approximately 38 minutes.
+The review reduced the hospital-wide average waiting time from 73.14 minutes to 38.30 minutes.
 
 This demonstrated how a small number of anomalous records can distort operational performance indicators and potentially lead to misleading management conclusions.
 
@@ -166,7 +167,7 @@ Model Relationships
 
 Each relationship was designed as a one-to-many relationship, subject to verification in Power BI Model View.
 
-"Power BI Data Model" (images/data_model.png)
+![Power BI Data Model]()
 
 Power BI data model showing the relationships between the project tables.
 
