@@ -39,11 +39,12 @@ Hospital management wanted a clearer understanding of patient flow and operation
 
 *Different stakeholders had different information needs:*
 
-- Stakeholder| Information Required
-- Operations Manager| Overview of patient activity, waiting times, and operational trends
-- Patient Experience Manager| Comparison of departmental waiting times against approved targets
-- Clinical Services Manager| Inpatient length of stay and departmental patterns requiring clinical review
-- Head of Business Intelligence| A validated dashboard and management presentation
+ |Stakeholder| Information Required|
+ |:---|:---|
+ Operations Manager| Overview of patient activity, waiting times, and operational trends
+ Patient Experience Manager| Comparison of departmental waiting times against approved targets
+ Clinical Services Manager| Inpatient length of stay and departmental patterns requiring clinical review
+ Head of Business Intelligence| A validated dashboard and management presentation
 
 The analysis was designed to translate these requirements into measurable performance indicators and actionable findings.
 
@@ -99,7 +100,7 @@ Before developing the dashboard, I examined the underlying data to identify qual
 The project used the following tables:
 
 |Table| Records / Description|
-|:---|---:|
+|:---|:---|
 Encounters| 6,140 records after duplicate removal
 Patients| 2,600 registered patients
 Departments| 8 departments
@@ -264,15 +265,18 @@ The design prioritised:
 
 **Dashboard Screenshots**
 
-![Dashboard Overview] (images/dashboard.png)
+![Dashboard Overview](https://github.com/onwudiweginikachukwu/zion_valley_specialist_hospital/blob/main/Zion%20valley%20dashboard.png)
 
-![Management Story Page] (images/management_story.png)
+
+
+![Management Story Page](https://github.com/onwudiweginikachukwu/zion_valley_specialist_hospital/blob/main/Management%20Story.png)
 
 ## 8. Data Validation and Quality Checks
 
 I performed validation checks to ensure that the dashboard figures were consistent with the underlying data.
 
-Validation Check| Method| Result
+|Validation Check| Method| Result|
+|:---|:---|:---|
 Hospital-wide encounter count| Compared KPI cards with encounter records| 6,140 encounters
 Patient count| Compared dashboard figures with patient records| 2,355 patients with encounters
 Emergency department filter| Checked departmental averages and target measures| 52.65-minute average; 5-minute target
@@ -283,33 +287,33 @@ Unmatched department records| Reviewed department identifiers| 14 D99 encounters
 
 Validation also included checking that clearing slicers restored the hospital-wide figures and that selected filters updated the relevant dashboard visuals.
 
-9. Key Management Recommendations
+## 9. Key Management Recommendations
 
 Based on the findings, I identified the following areas for management attention:
 
-1. Review Emergency Department patient flow
+### 1. Review Emergency Department patient flow
 
 The average waiting time of 52.65 minutes is substantially higher than the approved five-minute target.
 
 Management should investigate the patient journey, registration process, triage workflow, and service commencement process.
 
-2. Investigate Outpatient Clinic waiting times
+### 2. Investigate Outpatient Clinic waiting times
 
 With an average waiting time of 51.69 minutes against a 15-minute target, the Outpatient Clinic requires a review of appointment scheduling and patient flow.
 
-3. Validate departmental performance targets
+### 3. Validate departmental performance targets
 
 The provisional 25-minute target applied to six departments should be confirmed before it is used for formal performance evaluation.
 
-4. Improve data quality at source
+### 4. Improve data quality at source
 
 The suspected date inconsistencies highlight the importance of accurate timestamp recording and validation at the point of data entry.
 
-5. Investigate inpatient length-of-stay patterns
+### 5. Investigate inpatient length-of-stay patterns
 
 Orthopaedics and General Surgery should be reviewed in clinical context to understand the factors contributing to longer completed inpatient stays.
 
-10. Limitations of the Analysis
+## 10. Limitations of the Analysis
 
 This project has several limitations that should be considered when interpreting the results.
 
@@ -321,11 +325,11 @@ This project has several limitations that should be considered when interpreting
 - Target versus actual waiting time is a ratio of averages, not the percentage of patients seen within the approved target.
 - Length-of-stay analysis covers completed inpatient stays only.
 
-11. What I Would Do Next
+## 11. What I Would Do Next
 
 Further analysis could strengthen the operational insights from this project.
 
-My proposed next steps include:
+**My proposed next steps include:**
 
 - Verify and correct the three suspected date inconsistencies at source.
 - Calculate the percentage of patients attended to within their respective waiting-time targets.
@@ -333,33 +337,15 @@ My proposed next steps include:
 - Investigate factors contributing to departmental waiting-time differences.
 - Extend the analysis to 30-day readmissions when reliable data and appropriate definitions are available.
 
-12. Repository Structure
 
-zion-valley-hospital-operations-analysis/
-│
-├── dashboard/
-│   └── Zion_Valley_Operations.pbix
-│
-├── docs/
-│   ├── Project_Report.pdf
-│   └── Management_Presentation.pdf
-│
-├── images/
-│   ├── dashboard.png
-│   ├── management_story.png
-│   └── data_model.png
-│
-└── README.md
-
-
-13. How to View the Project
+## 12. How to View the Project
 
 1. Install Microsoft Power BI Desktop.
 2. Clone or download this repository.
 3. Open the ".pbix" file in the dashboard folder.
 4. If prompted, configure the data source to point to your local copy of the dataset.
 
-14. About Me
+## 13. About Me
 
 I am Onwudiwe Ginikachukwu, a healthcare data analyst focused on using data analytics and business intelligence to understand healthcare operations and support evidence-based decision-making.
 
