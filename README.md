@@ -15,7 +15,7 @@
 
 ## 📊 Dashboard Preview
 
-![Zion Valley Hospital Dashboard] ()
+![Zion Valley Hospital Dashboard](https://github.com/onwudiweginikachukwu/zion_valley_specialist_hospital/blob/main/Zion%20valley%20dashboard.png)
 
 Hospital operational performance dashboard developed using Power BI.
 
