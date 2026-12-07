@@ -155,11 +155,11 @@ This demonstrated how a small number of anomalous records can distort operationa
 
 The reviewed average remains provisional until the original timestamps are verified.
 
-5. Data Modelling
+## 5. Data Modelling
 
 The project used a relational data model to support analysis across patients, encounters, departments, and dates.
 
-Model Relationships
+**Model Relationships**
 
 - Departments → Encounters (DepartmentID)
 - Patients → Encounters (PatientID)
@@ -167,15 +167,15 @@ Model Relationships
 
 Each relationship was designed as a one-to-many relationship, subject to verification in Power BI Model View.
 
-![Power BI Data Model]()
+![Power BI Data Model](https://github.com/onwudiweginikachukwu/zion_valley_specialist_hospital/blob/main/Data%20Model.png)
 
 Power BI data model showing the relationships between the project tables.
 
-6. DAX Measures and Calculations
+## 6. DAX Measures and Calculations
 
 DAX was used to create calculated measures for waiting-time analysis, operational performance, and length of stay.
 
-A. Waiting Time in Minutes
+### A. Waiting Time in Minutes
 
 Waiting Time Minutes =
 VAR W =
@@ -195,14 +195,14 @@ This calculation measures the time between patient registration and service comm
 
 Negative waiting times and values exceeding 24 hours are excluded from the reviewed waiting-time measure.
 
-B. Average Waiting Time
+### B. Average Waiting Time
 
 Average Waiting Time Minutes =
 AVERAGE('Encounters'[Waiting Time Minutes])
 
 This measure calculates the average waiting time across the encounters included in the current filter context.
 
-C. Target Versus Actual Waiting Time
+### C. Target Versus Actual Waiting Time
 
 Target vs Actual Wait % =
 VAR AvgWait =
@@ -227,7 +227,7 @@ This measure compares departmental average waiting times with their approved or 
 
 It is a target-to-actual ratio, not a patient-level waiting-time compliance measure.
 
-D. Length of Stay
+### D. Length of Stay
 
 LOS Days =
 VAR Mins =
@@ -250,25 +250,25 @@ Length of stay is calculated in days while preserving fractional days.
 
 Only completed inpatient stays with valid admission and discharge timestamps are included.
 
-7. Dashboard Design and Development
+## 7. Dashboard Design and Development
 
 The Power BI dashboard was designed to give hospital management a clear overview of operational performance.
 
 The design prioritised:
 
-- KPI cards: To provide an immediate overview of hospital activity and performance.
-- Departmental comparisons: To identify departments with longer waiting times.
-- Trend analysis: To examine changes in patient activity and waiting times over time.
-- Interactive filtering: To allow users to explore departmental and monthly performance.
-- Management story page: To communicate the main findings, supporting evidence, limitations, and recommended areas for investigation.
+- **KPI cards:** To provide an immediate overview of hospital activity and performance.
+- **Departmental comparisons:** To identify departments with longer waiting times.
+- **Trend analysis:** To examine changes in patient activity and waiting times over time.
+- **Interactive filtering:** To allow users to explore departmental and monthly performance.
+- **Management story page:** To communicate the main findings, supporting evidence, limitations, and recommended areas for investigation.
 
-Dashboard Screenshots
+**Dashboard Screenshots**
 
-"Dashboard Overview" (images/dashboard.png)
+![Dashboard Overview] (images/dashboard.png)
 
-"Management Story Page" (images/management_story.png)
+![Management Story Page] (images/management_story.png)
 
-8. Data Validation and Quality Checks
+## 8. Data Validation and Quality Checks
 
 I performed validation checks to ensure that the dashboard figures were consistent with the underlying data.
 
